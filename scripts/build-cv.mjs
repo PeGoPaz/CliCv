@@ -4,18 +4,13 @@
  * from the site. Run after npm run build. Anything the site does not carry
  * (the phone number) lives in scripts/cv-data.json.
  */
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+import { findChrome } from "./find-chrome.mjs";
 
-const CHROME = [
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
-  "/Applications/Chromium.app/Contents/MacOS/Chromium",
-  "/usr/bin/google-chrome",
-  "/usr/bin/chromium",
-].find(existsSync);
+const CHROME = findChrome();
 
 if (!CHROME) {
   console.error("No Chrome/Chromium found - cannot render the PDF.");
