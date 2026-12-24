@@ -70,11 +70,15 @@ export const ABOUT = `Final-year BSc (Hons) Computing Science student at Griffit
 export const SKILLS: SkillCategory[] = [
   {
     category: "Programming Languages",
-    items: ["Java", "JavaScript", "TypeScript", "Python", "SQL", "HTML", "CSS"],
+    items: ["Java", "JavaScript", "TypeScript", "Python", "Kotlin", "SQL", "HTML", "CSS"],
   },
   {
     category: "Backend & Web",
     items: ["Node.js", "Express", "Spring Boot", "React", "Next.js", "REST APIs"],
+  },
+  {
+    category: "Mobile",
+    items: ["Android", "Jetpack Compose", "Room", "MapLibre"],
   },
   {
     category: "Databases",
@@ -250,6 +254,24 @@ export const PROJECTS: Project[] = [
     stack: ["Python", "C++17", "PyTorch", "Transformers", "PEFT", "PyQt6", "NVML", "SQLite", "Prometheus", "Grafana", "Docker"],
     repo: "https://github.com/PeGoPaz/AI-GPU-Benchmark",
     writeup: "https://www.linkedin.com/posts/pegopaz_i-recently-deshrouded-my-850-rtx-4070-ti-ugcPost-7486854438087827457-OA0A/",
+  },
+  {
+    name: "Aegis Scanner",
+    category: "Mobile Development",
+    period: "Oct 2026 - present",
+    description: "Bluetooth trackers such as AirTags are cheap and easy to hide in a bag or a car, and Android warns about only some of them, so I built a scanner that keeps a map of where each device was seen. Every scan saves the Wi-Fi networks and Bluetooth LE devices around the phone with its GPS location in a Room database, and the map draws your route and what was heard along it. Trackers are recognised from what they broadcast - Apple Find My, Google Find My Device, Samsung SmartTag, Tile, Chipolo and Pebblebee - and a device counts as following you once it turns up in three places at least 200 m apart within 12 hours, with your own devices left out. A Find screen walks you to one device: the median of its signal says warmer or colder, and pairing each reading with the compass heading from the rotation vector sensor points an arrow to where it is strongest, because a body soaks up 2.4 GHz radio. Trip mode scans by itself while the accelerometer says you are walking, also with the screen off as a foreground service, and measures the battery it costs. It only listens: no account, no server and no Google Play Services, and nothing leaves the phone unless you share a report. The rules and view models are tested on the JVM, the screens with Robolectric and Roborazzi screenshots, and the database on an emulator in CI.",
+    summary: "An Android app that warns you about Bluetooth trackers following you.",
+    stack: ["Kotlin", "Jetpack Compose", "Room", "MapLibre", "Bluetooth LE", "Robolectric", "Roborazzi", "GitHub Actions"],
+    repo: "https://github.com/PeGoPaz/aegis-scanner",
+  },
+  {
+    name: "crossfade",
+    category: "Command-Line Tools",
+    period: "Nov 2026 - present",
+    description: "Yandex Music has no export and no public API, and the official YouTube Music API allows about a hundred searches a day, so moving a library of a thousand tracks through it would take over a week. crossfade does it from the command line: it exports the library to a documented JSON file, searches YouTube Music for every track and scores the results on title, artists, duration and album. Titles are compared in one form - no case, accents or punctuation, Cyrillic spelled in Latin letters - and version notes such as Live or Remastered are read, so a live recording is not taken for the studio one. Doubtful matches go to you for review, tracks already in your library are skipped, and a run that stops can simply be started again. It signs in to Yandex with a code shown on screen rather than a password, has no runtime dependencies, and every step is tested against recorded answers of both services, offline.",
+    summary: "Moves a Yandex Music library to YouTube Music from the command line.",
+    stack: ["TypeScript", "Node.js", "node:test", "Biome", "GitHub Actions"],
+    repo: "https://github.com/PeGoPaz/crossfade",
   },
 ];
 

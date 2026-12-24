@@ -81,6 +81,7 @@
           "JavaScript",
           "TypeScript",
           "Python",
+          "Kotlin",
           "SQL",
           "HTML",
           "CSS",
@@ -90,6 +91,10 @@
           "React",
           "Next.js",
           "REST APIs",
+          "Android",
+          "Jetpack Compose",
+          "Room",
+          "MapLibre",
           "MySQL",
           "PostgreSQL",
           "MongoDB",
@@ -214,6 +219,7 @@
         <li class="chip">JavaScript</li>
         <li class="chip">TypeScript</li>
         <li class="chip">Python</li>
+        <li class="chip">Kotlin</li>
         <li class="chip">SQL</li>
         <li class="chip">HTML</li>
         <li class="chip">CSS</li>
@@ -228,6 +234,15 @@
         <li class="chip">React</li>
         <li class="chip">Next.js</li>
         <li class="chip">REST APIs</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3 class="skill-category">Mobile</h3>
+      <ul class="chip-row">
+        <li class="chip">Android</li>
+        <li class="chip">Jetpack Compose</li>
+        <li class="chip">Room</li>
+        <li class="chip">MapLibre</li>
       </ul>
     </div>
     <div class="skill-group">
@@ -482,6 +497,49 @@
           <li class="chip">Docker</li>
         </ul>
         <p class="card-links"><a class="card-link" href="https://github.com/PeGoPaz/AI-GPU-Benchmark" target="_blank" rel="noopener noreferrer">Repository</a><a class="card-link" href="https://www.linkedin.com/posts/pegopaz_i-recently-deshrouded-my-850-rtx-4070-ti-ugcPost-7486854438087827457-OA0A/" target="_blank" rel="noopener noreferrer">Write-up</a></p>
+      </article>
+    </div>
+    <div class="project-group">
+      <h3 class="project-category">Mobile Development</h3>
+      <article class="card project-card">
+        <h4 class="card-title">Aegis Scanner</h4>
+        <p class="card-meta"><span class="card-period">Oct 2026 - present</span></p>
+        <p class="card-lead">An Android app that warns you about Bluetooth trackers following you.</p>
+        <details class="card-details">
+          <summary>Details</summary>
+          <p class="card-desc">Bluetooth trackers such as AirTags are cheap and easy to hide in a bag or a car, and Android warns about only some of them, so I built a scanner that keeps a map of where each device was seen. Every scan saves the Wi-Fi networks and Bluetooth LE devices around the phone with its GPS location in a Room database, and the map draws your route and what was heard along it. Trackers are recognised from what they broadcast - Apple Find My, Google Find My Device, Samsung SmartTag, Tile, Chipolo and Pebblebee - and a device counts as following you once it turns up in three places at least 200 m apart within 12 hours, with your own devices left out. A Find screen walks you to one device: the median of its signal says warmer or colder, and pairing each reading with the compass heading from the rotation vector sensor points an arrow to where it is strongest, because a body soaks up 2.4 GHz radio. Trip mode scans by itself while the accelerometer says you are walking, also with the screen off as a foreground service, and measures the battery it costs. It only listens: no account, no server and no Google Play Services, and nothing leaves the phone unless you share a report. The rules and view models are tested on the JVM, the screens with Robolectric and Roborazzi screenshots, and the database on an emulator in CI.</p>
+        </details>
+        <ul class="chip-row">
+          <li class="chip">Kotlin</li>
+          <li class="chip">Jetpack Compose</li>
+          <li class="chip">Room</li>
+          <li class="chip">MapLibre</li>
+          <li class="chip">Bluetooth LE</li>
+          <li class="chip">Robolectric</li>
+          <li class="chip">Roborazzi</li>
+          <li class="chip">GitHub Actions</li>
+        </ul>
+        <p class="card-links"><a class="card-link" href="https://github.com/PeGoPaz/aegis-scanner" target="_blank" rel="noopener noreferrer">Repository</a></p>
+      </article>
+    </div>
+    <div class="project-group">
+      <h3 class="project-category">Command-Line Tools</h3>
+      <article class="card project-card">
+        <h4 class="card-title">crossfade</h4>
+        <p class="card-meta"><span class="card-period">Nov 2026 - present</span></p>
+        <p class="card-lead">Moves a Yandex Music library to YouTube Music from the command line.</p>
+        <details class="card-details">
+          <summary>Details</summary>
+          <p class="card-desc">Yandex Music has no export and no public API, and the official YouTube Music API allows about a hundred searches a day, so moving a library of a thousand tracks through it would take over a week. crossfade does it from the command line: it exports the library to a documented JSON file, searches YouTube Music for every track and scores the results on title, artists, duration and album. Titles are compared in one form - no case, accents or punctuation, Cyrillic spelled in Latin letters - and version notes such as Live or Remastered are read, so a live recording is not taken for the studio one. Doubtful matches go to you for review, tracks already in your library are skipped, and a run that stops can simply be started again. It signs in to Yandex with a code shown on screen rather than a password, has no runtime dependencies, and every step is tested against recorded answers of both services, offline.</p>
+        </details>
+        <ul class="chip-row">
+          <li class="chip">TypeScript</li>
+          <li class="chip">Node.js</li>
+          <li class="chip">node:test</li>
+          <li class="chip">Biome</li>
+          <li class="chip">GitHub Actions</li>
+        </ul>
+        <p class="card-links"><a class="card-link" href="https://github.com/PeGoPaz/crossfade" target="_blank" rel="noopener noreferrer">Repository</a></p>
       </article>
     </div>
   </section>
