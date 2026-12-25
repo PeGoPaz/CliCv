@@ -7,7 +7,7 @@
     "build": "tsc",
     "page": "node scripts/build-page.mjs",
     "watch": "tsc --watch",
-    "serve": "npx http-server . -p 3000 -c-1",
+    "serve": "node scripts/serve.mjs",
     "og": "node scripts/build-og.mjs",
     "check:cv-sync": "node scripts/check-cv-sync.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",

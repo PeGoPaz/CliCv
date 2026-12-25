@@ -43,7 +43,7 @@ Then open http://localhost:3000
 | `npm test` | Tests the page renderer and tab completion, against `dist/` (CI gate) |
 | `npm run cv` | Rebuilds `assets/cv.pdf` |
 | `npm run og` | Rebuilds `assets/og.png` from `assets/og.html` |
-| `npm run serve` | Static server on port 3000 |
+| `npm run serve` | Static server on port 3000 (`PORT` overrides it), this machine only |
 | `npm run dev` | build + page + serve |
 
 After editing `src/config/content.ts`:
@@ -102,6 +102,7 @@ project unfolded and link addresses written out.
 │   ├── build-page.mjs   # writes the generated regions of index.html
 │   ├── check-cv-sync.mjs# fails if those regions are stale
 │   ├── build-cv.mjs     # renders assets/cv.pdf
+│   ├── serve.mjs        # local static server
 │   └── cv-data.json     # CV-only extras (phone, certificates)
 ├── src/
 │   ├── config/          # content, themes, ascii, cv, site
